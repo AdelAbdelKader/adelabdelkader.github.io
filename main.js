@@ -16,7 +16,7 @@
       if (perChar) {
         h.innerHTML = words.map(function (w, i) {
           var chars = w.split('').map(function (c, k) {
-            var d = 160 + i * 180 + k * 42;
+            var d = 90 + i * 90 + k * 21;
             return '<span class="c"><span class="ci" style="transition-delay:' + d + 'ms">' + c + '</span></span>';
           }).join('');
           return '<span class="w">' + chars + '</span>';
@@ -45,8 +45,8 @@
     }, 180);
     var bigName = document.querySelector('h1.name');
     if (bigName) {
-      setTimeout(function () { bigName.classList.add('shining'); }, 1500);
-      setTimeout(function () { bigName.classList.remove('shining'); }, 4800);
+      setTimeout(function () { bigName.classList.add('shining'); }, 900);
+      setTimeout(function () { bigName.classList.remove('shining'); }, 2600);
     }
   }
 
