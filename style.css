@@ -202,6 +202,27 @@ h1.name.in .wi{transform:none;opacity:1;filter:blur(0)}
   transition:color .3s,border-color .3s,gap .3s,transform .35s var(--ease);will-change:transform}
 .contact .mail:hover{color:var(--violet-soft);border-color:var(--violet-soft);gap:20px}
 
+/* contact icons */
+.contact-icons{gap:clamp(18px,4vw,52px);align-items:flex-start}
+.icon-btn{display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.icon-btn .ic{width:clamp(66px,7vw,88px);height:clamp(66px,7vw,88px);border-radius:50%;
+  display:grid;place-items:center;border:1px solid rgba(242,238,252,.2);background:rgba(242,238,252,.035);
+  transition:background .4s var(--ease),border-color .4s,color .4s,transform .45s var(--ease),box-shadow .45s}
+.icon-btn .ic svg{width:38%;height:38%;display:block}
+.icon-btn .lb{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);
+  transition:color .35s}
+.icon-btn:hover .ic,.icon-btn:focus-visible .ic{background:var(--violet);border-color:var(--violet);color:#0b0713;
+  transform:translateY(-4px);box-shadow:0 18px 50px -18px rgba(139,92,255,.9)}
+.icon-btn:hover .lb,.icon-btn:focus-visible .lb{color:var(--ink)}
+.icon-btn:active .ic{transform:scale(.96)}
+
+.foot-icons{display:inline-flex;align-items:center;gap:12px}
+.icon-link{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(242,238,252,.16);color:var(--ink-dim);
+  transition:color .3s,border-color .3s,background .3s,transform .35s var(--ease)}
+.icon-link svg{width:17px;height:17px;display:block}
+.icon-link:hover,.icon-link:focus-visible{color:var(--ink);border-color:var(--violet);background:rgba(139,92,255,.16);transform:translateY(-2px)}
+
 footer{border-top:1px solid var(--line);padding:26px 0 34px}
 .foot-in{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between;
   font-size:12.5px;color:var(--ink-dim);letter-spacing:.03em}
