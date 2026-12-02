@@ -176,9 +176,9 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
   transform:scale(.955) rotate(-1.4deg);opacity:0;
   transition:transform 1.4s var(--ease) .25s,opacity 1.4s var(--ease) .25s}
 /* the frame itself: a thin box that starts at the neck, so his head breaks out above it */
-.portrait .frame::before{content:"";position:absolute;left:0;right:0;top:46%;bottom:0;z-index:0;
+.portrait .frame::before{content:"";position:absolute;left:0;right:0;top:49%;bottom:0;z-index:0;
   border:1px solid rgba(200,182,255,.22);border-radius:3px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(139,92,255,.16),rgba(9,6,18,.55) 58%,rgba(9,6,18,.22));
+  background:linear-gradient(180deg,rgba(139,92,255,.12),rgba(9,6,18,.55) 58%,rgba(9,6,18,.22));
   box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 70px rgba(139,92,255,.10)}
 .hero.in .portrait .frame{transform:none;opacity:1}
 .portrait picture{display:block;position:absolute;inset:0;z-index:1}
