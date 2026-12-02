@@ -124,7 +124,7 @@ h1.name.in .wi{transform:none;opacity:1;filter:blur(0)}
 /* moving light behind the portrait */
 .portrait::before,.portrait::after{content:"";position:absolute;z-index:0;pointer-events:none;
   border-radius:50%;filter:blur(34px);mix-blend-mode:screen}
-.portrait::before{inset:-26% -24% -18% -22%;
+.portrait::before{inset:-30% -28% -22% -26%;
   background:radial-gradient(closest-side,rgba(139,92,255,.55),rgba(139,92,255,0) 72%);
   animation:orb-a 15s ease-in-out infinite alternate}
 .portrait::after{inset:-8% -32% 12% 20%;
@@ -144,8 +144,8 @@ h1.name.in .wi{transform:none;opacity:1;filter:blur(0)}
 .tilt{position:relative;z-index:1;transform-style:preserve-3d;
   transition:transform .35s var(--ease);will-change:transform}
 .portrait .frame{position:relative;aspect-ratio:4/5;overflow:visible;
-  -webkit-mask-image:radial-gradient(118% 96% at 50% 34%,#000 52%,rgba(0,0,0,.72) 74%,rgba(0,0,0,.18) 90%,transparent 99%);
-  mask-image:radial-gradient(118% 96% at 50% 34%,#000 52%,rgba(0,0,0,.72) 74%,rgba(0,0,0,.18) 90%,transparent 99%);
+  -webkit-mask-image:radial-gradient(78% 84% at 50% 36%,#000 34%,rgba(0,0,0,.9) 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.12) 86%,transparent 96%);
+  mask-image:radial-gradient(78% 84% at 50% 36%,#000 34%,rgba(0,0,0,.9) 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.12) 86%,transparent 96%);
   transform:scale(.955) rotate(-1.4deg);opacity:0;
   transition:transform 1.4s var(--ease) .25s,opacity 1.4s var(--ease) .25s}
 .hero.in .portrait .frame{transform:none;opacity:1}
