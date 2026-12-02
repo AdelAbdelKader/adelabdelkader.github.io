@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <noscript><style>.curtain{display:none}.progress{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
@@ -39,7 +39,7 @@
     <div class="wrap">
       <div class="pieces">
         
-        <figure class="piece reveal" style="--i:0">
+        <figure data-full="ls-01.jpg" data-cap="كلاسيك بس مودرن" class="piece reveal" style="--i:0">
           <div class="ph"><img src="ls-01.jpg" alt="كلاسيك بس مودرن" loading="lazy"></div>
           <figcaption>
             <span class="num">01</span>
@@ -48,7 +48,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:1">
+        <figure data-full="ls-02.jpg" data-cap="فخامة ما تقاوم" class="piece reveal" style="--i:1">
           <div class="ph"><img src="ls-02.jpg" alt="فخامة ما تقاوم" loading="lazy"></div>
           <figcaption>
             <span class="num">02</span>
@@ -57,7 +57,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:2">
+        <figure data-full="ls-03.jpg" data-cap="ذوق .. عابر للزمن" class="piece reveal" style="--i:2">
           <div class="ph"><img src="ls-03.jpg" alt="ذوق .. عابر للزمن" loading="lazy"></div>
           <figcaption>
             <span class="num">03</span>
@@ -66,7 +66,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:0">
+        <figure data-full="ls-04.jpg" data-cap="روّق يا وحش" class="piece reveal" style="--i:0">
           <div class="ph"><img src="ls-04.jpg" alt="روّق يا وحش" loading="lazy"></div>
           <figcaption>
             <span class="num">04</span>
@@ -75,7 +75,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:1">
+        <figure data-full="ls-05.jpg" data-cap="هيبة بطعم القوة" class="piece reveal" style="--i:1">
           <div class="ph"><img src="ls-05.jpg" alt="هيبة بطعم القوة" loading="lazy"></div>
           <figcaption>
             <span class="num">05</span>
@@ -84,7 +84,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:2">
+        <figure data-full="ls-06.jpg" data-cap="طم يطير بك" class="piece reveal" style="--i:2">
           <div class="ph"><img src="ls-06.jpg" alt="طم يطير بك" loading="lazy"></div>
           <figcaption>
             <span class="num">06</span>
@@ -93,7 +93,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:0">
+        <figure data-full="ls-07.jpg" data-cap="شبكة من اللذة" class="piece reveal" style="--i:0">
           <div class="ph"><img src="ls-07.jpg" alt="شبكة من اللذة" loading="lazy"></div>
           <figcaption>
             <span class="num">07</span>
@@ -101,7 +101,7 @@
           </figcaption>
         </figure>
 
-        <figure class="piece reveal" style="--i:0">
+        <figure data-full="ls-09.jpg" data-cap="طاقة سوبر ليومك" class="piece reveal" style="--i:0">
           <div class="ph"><img src="ls-09.jpg" alt="طاقة سوبر ليومك" loading="lazy"></div>
           <figcaption>
             <span class="num">08</span>
@@ -110,7 +110,7 @@
         </figure>
 
 
-        <figure class="piece reveal" style="--i:1">
+        <figure data-full="ls-10.jpg" data-cap="فخامة الظلام بطعم خيالي" class="piece reveal" style="--i:1">
           <div class="ph"><img src="ls-10.jpg" alt="فخامة الظلام بطعم خيالي" loading="lazy"></div>
           <figcaption>
             <span class="num">09</span>
@@ -119,7 +119,7 @@
         </figure>
 
 
-        <figure class="piece reveal full" style="--i:2">
+        <figure data-full="ls-08.jpg" data-cap="Step into the new phase" class="piece reveal full" style="--i:2">
           <div class="ph"><img src="ls-08.jpg" alt="Step into the new phase" loading="lazy"></div>
           <figcaption>
             <span class="num">10</span>
@@ -153,6 +153,16 @@
     <a href="https://wa.me/201070407337" target="_blank" rel="noopener">WhatsApp &#8599;</a>
   </div>
 </footer>
-<script src="main.js?v=8"></script>
+
+<div class="lb" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Design preview">
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&#10005;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous design">&#8592;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next design">&#8594;</button>
+  <div class="lb-stage">
+    <img class="lb-img" alt="">
+    <div class="lb-bar"><span class="lb-num"></span><span class="lb-cap" lang="ar" dir="rtl"></span></div>
+  </div>
+</div>
+<script src="main.js?v=9"></script>
 </body>
 </html>

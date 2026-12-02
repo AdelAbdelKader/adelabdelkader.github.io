@@ -280,6 +280,39 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .nav .links{gap:14px;font-size:13px}
   .nav a.mark{font-size:14px}
 }
+
+/* lightbox */
+.piece{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  background:rgba(6,4,11,.94);opacity:0;visibility:hidden;transition:opacity .38s var(--ease),visibility .38s;
+  backdrop-filter:blur(10px);padding:clamp(16px,4vh,48px) clamp(12px,4vw,64px)}
+.lb.open{opacity:1;visibility:visible}
+.lb-stage{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:100%;max-height:100%;
+  transform:scale(.965);transition:transform .42s var(--ease)}
+.lb.open .lb-stage{transform:scale(1)}
+.lb-img{max-width:min(94vw,1100px);max-height:min(78vh,1100px);width:auto;height:auto;
+  object-fit:contain;border-radius:2px;background:#0d0918;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.lb-bar{display:flex;align-items:center;gap:16px;font-size:12.5px;letter-spacing:.12em;color:var(--ink-dim)}
+.lb-num{color:var(--violet-soft)}
+.lb-cap{font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+  font-size:clamp(1rem,1.6vw,1.22rem);letter-spacing:0;color:var(--ink)}
+.lb-btn{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);background:rgba(18,14,28,.6);color:#fff;font-size:15px;
+  cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+.lb-btn:hover{background:rgba(139,92,255,.28);border-color:rgba(183,155,255,.7);transform:scale(1.06)}
+.lb-close{top:clamp(12px,2.4vh,26px);right:clamp(12px,2.4vw,26px)}
+.lb-prev{left:clamp(10px,2.2vw,28px);top:50%;transform:translateY(-50%)}
+.lb-next{right:clamp(10px,2.2vw,28px);top:50%;transform:translateY(-50%)}
+.lb-prev:hover,.lb-next:hover{transform:translateY(-50%) scale(1.06)}
+body.lb-open{overflow:hidden}
+@media (max-width:700px){
+  .lb{padding:56px 10px 22px}
+  .lb-img{max-width:100%;max-height:74vh}
+  .lb-btn{width:42px;height:42px;font-size:14px}
+  .lb-prev{left:6px;top:auto;bottom:14px;transform:none}
+  .lb-next{right:6px;top:auto;bottom:14px;transform:none}
+  .lb-prev:hover,.lb-next:hover{transform:scale(1.06)}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.001s!important}
   .reveal,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.nav{opacity:1!important;
