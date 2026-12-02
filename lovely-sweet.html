@@ -14,20 +14,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<noscript><style>.curtain{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<noscript><style>.curtain{display:none}.progress{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
-<div class="curtain"></div>
+<div class="progress"><i></i></div>
+<div class="curtain"><span class="curtain-mark"></span></div>
 <div class="glow"></div>
 <div class="grain"></div>
 
 <main>
   <section class="proj-head">
     <div class="wrap">
-      <a class="back" href="index.html#work">&#8592; All work</a>
+      <a class="back" data-magnetic href="index.html#work">&#8592; All work</a>
       <h1 class="name" data-split>Lovely Sweet</h1>
       <div class="proj-meta">
-        <span>Social campaign</span><span>Art direction & design</span><span>2025</span><span>08 designs</span>
+        <span>Social campaign</span><span>Art direction & design</span><span>2025</span><span>10 designs</span>
       </div>
       <p class="proj-lead">Key visuals for a dessert brand, built one character at a time. Statues, animals and a web-slinger, each with its own line of Arabic copy.</p>
       <div class="hero-shot reveal"><img src="lovely-sweet-banner.jpg" alt="Lovely Sweet campaign key visual"></div>
@@ -100,10 +101,36 @@
           </figcaption>
         </figure>
 
+        <figure class="piece reveal" style="--i:0">
+          <div class="ph"><img src="ls-09.jpg" alt="طاقة سوبر ليومك" loading="lazy"></div>
+          <figcaption>
+            <span class="num">08</span>
+            <span class="ar" lang="ar" dir="rtl">طاقة سوبر ليومك<span class="en">Super energy for your day</span></span>
+          </figcaption>
+        </figure>
+
+
+        <figure class="piece reveal offset" style="--i:1">
+          <div class="ph"><img src="ls-10.jpg" alt="فخامة الظلام بطعم خيالي" loading="lazy"></div>
+          <figcaption>
+            <span class="num">09</span>
+            <span class="ar" lang="ar" dir="rtl">فخامة الظلام بطعم خيالي<span class="en">Dark luxury with a taste of fantasy</span></span>
+          </figcaption>
+        </figure>
+
+
+        <figure class="piece reveal full" style="--i:2">
+          <div class="ph"><img src="ls-08.jpg" alt="Step into the new phase" loading="lazy"></div>
+          <figcaption>
+            <span class="num">10</span>
+            <span class="ar" lang="ar" dir="rtl">Step into the new phase</span>
+          </figcaption>
+        </figure>
+
       </div>
       <div class="next-proj">
         <span class="lbl">Back to</span>
-        <a href="index.html#work">All work <span>&#8599;</span></a>
+        <a data-magnetic href="index.html#work">All work <span>&#8599;</span></a>
       </div>
     </div>
   </section>
