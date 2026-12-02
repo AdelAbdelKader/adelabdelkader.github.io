@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 .glow{position:fixed;inset:-22%;pointer-events:none;z-index:0;filter:blur(18px);
   background:
     radial-gradient(44% 36% at 24% 26%, rgba(139,92,255,.34), transparent 72%),
-    radial-gradient(38% 30% at 84% 16%, rgba(88,178,255,.18), transparent 74%);
+    radial-gradient(38% 30% at 84% 16%, rgba(166,108,255,.20), transparent 74%);
   animation:drift-a 24s ease-in-out infinite alternate}
 .glow::before,.glow::after{content:"";position:absolute;inset:0}
 .glow::before{
@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}
              radial-gradient(30% 26% at 16% 78%, rgba(96,64,220,.22), transparent 72%);
   animation:drift-b 33s ease-in-out infinite alternate}
 .glow::after{
-  background:conic-gradient(from 0deg at 58% 44%, rgba(139,92,255,.12), transparent 26%, rgba(88,178,255,.10) 54%, transparent 82%);
+  background:conic-gradient(from 0deg at 58% 44%, rgba(139,92,255,.12), transparent 26%, rgba(166,108,255,.10) 54%, transparent 82%);
   opacity:.75;animation:spin-slow 70s linear infinite}
 @keyframes drift-a{
   0%{transform:translate3d(-3%,2%,0) scale(1)}
@@ -157,7 +157,7 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
   background:radial-gradient(closest-side,rgba(139,92,255,.55),rgba(139,92,255,0) 72%);
   animation:orb-a 15s ease-in-out infinite alternate}
 .portrait::after{inset:-8% -32% 12% 20%;
-  background:radial-gradient(closest-side,rgba(88,178,255,.26),rgba(88,178,255,0) 70%);
+  background:radial-gradient(closest-side,rgba(150,96,255,.26),rgba(150,96,255,0) 70%);
   animation:orb-b 21s ease-in-out infinite alternate}
 @keyframes orb-a{
   0%{transform:translate3d(-2%,2%,0) scale(1)}
@@ -172,16 +172,21 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
 /* the portrait sits free: no box, edges melt into the page */
 .tilt{position:relative;z-index:1;transform-style:preserve-3d;
   transition:transform .35s var(--ease);will-change:transform}
-.portrait .frame{position:relative;overflow:visible;
+.portrait .frame{position:relative;overflow:visible;width:100%;height:min(58svh,510px);
   transform:scale(.955) rotate(-1.4deg);opacity:0;
   transition:transform 1.4s var(--ease) .25s,opacity 1.4s var(--ease) .25s}
+/* the frame itself: a thin box that starts at the neck, so his head breaks out above it */
+.portrait .frame::before{content:"";position:absolute;left:0;right:0;top:41%;bottom:0;z-index:0;
+  border:1px solid rgba(200,182,255,.22);border-radius:3px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(139,92,255,.16),rgba(9,6,18,.55) 58%,rgba(9,6,18,.22));
+  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 70px rgba(139,92,255,.10)}
 .hero.in .portrait .frame{transform:none;opacity:1}
-.portrait picture{display:block}
-.portrait img{display:block;width:100%;height:auto;max-height:min(62svh,560px);
-  object-fit:contain;object-position:50% 100%;
+.portrait picture{display:block;position:absolute;inset:0;z-index:1}
+.portrait img{display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 6%;
   filter:drop-shadow(0 24px 48px rgba(0,0,0,.62)) drop-shadow(0 4px 14px rgba(139,92,255,.12));
   transform:scale(1.01);transition:transform 1.6s var(--ease),filter 1.2s var(--ease)}
-.portrait:hover img{transform:scale(1.045) rotate(.7deg);
+.portrait:hover img{transform:scale(1.03) rotate(.4deg);
   filter:drop-shadow(0 30px 60px rgba(0,0,0,.7)) drop-shadow(0 6px 22px rgba(139,92,255,.26)) saturate(1.12) contrast(1.05) brightness(1.04)}
 
 /* marquee */
@@ -342,7 +347,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .hero{align-items:flex-start;padding-top:104px}
   .hero-in{grid-template-columns:1fr;gap:clamp(26px,6vw,40px)}
   .portrait{justify-self:center;max-width:min(80vw,360px);margin:0 auto;order:-1}
-  .portrait img{max-height:min(54svh,430px)}
+  .portrait .frame{height:min(44svh,370px)}
   .work-grid{grid-template-columns:1fr}
   .card-media{aspect-ratio:16/11}
   .card.wide .card-media{aspect-ratio:21/9}
