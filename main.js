@@ -245,6 +245,26 @@
     });
   }
 
+  /* ---------------------------------------------------------- portrait tilt */
+  if (fine && !reduced) {
+    var port = document.querySelector('.portrait');
+    var tilt = port && port.querySelector('.tilt');
+    if (tilt) {
+      var tf = null, ttx = 0, tty = 0;
+      port.addEventListener('pointermove', function (e) {
+        var r = port.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        ttx = -py * 9; tty = px * 11;
+        if (!tf) tf = requestAnimationFrame(function () {
+          tf = null;
+          tilt.style.transform = 'rotateX(' + ttx.toFixed(2) + 'deg) rotateY(' + tty.toFixed(2) + 'deg)';
+        });
+      });
+      port.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+    }
+  }
+
   /* ---------------------------------------------------------- year */
   [].forEach.call(document.querySelectorAll('[data-year]'), function (y) {
     y.textContent = new Date().getFullYear();

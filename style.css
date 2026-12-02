@@ -120,19 +120,42 @@ h1.name.in .wi{transform:none;opacity:1;filter:blur(0)}
 .hero-foot .cta .ar{transition:transform .35s var(--ease)}
 .hero-foot .cta:hover .ar{transform:translate(3px,-3px)}
 
-.portrait{position:relative;justify-self:end;width:100%;max-width:460px}
-.portrait::before{content:"";position:absolute;inset:-14% -18% -10% -14%;
-  background:radial-gradient(closest-side,rgba(139,92,255,.42),transparent 78%);
-  filter:blur(26px);z-index:0}
-.portrait .frame{position:relative;z-index:1;overflow:hidden;border-radius:2px;
-  aspect-ratio:4/5;background:#0d0918;
-  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(183,155,255,.14) inset;
-  transform:scale(.96);opacity:0;
+.portrait{position:relative;justify-self:end;width:100%;max-width:460px;perspective:1100px}
+/* moving light behind the portrait */
+.portrait::before,.portrait::after{content:"";position:absolute;z-index:0;pointer-events:none;
+  border-radius:50%;filter:blur(34px);mix-blend-mode:screen}
+.portrait::before{inset:-26% -24% -18% -22%;
+  background:radial-gradient(closest-side,rgba(139,92,255,.55),rgba(139,92,255,0) 72%);
+  animation:orb-a 15s ease-in-out infinite alternate}
+.portrait::after{inset:-8% -32% 12% 20%;
+  background:radial-gradient(closest-side,rgba(88,178,255,.26),rgba(88,178,255,0) 70%);
+  animation:orb-b 21s ease-in-out infinite alternate}
+@keyframes orb-a{
+  0%{transform:translate3d(-2%,2%,0) scale(1)}
+  50%{transform:translate3d(4%,-4%,0) scale(1.14)}
+  100%{transform:translate3d(-1%,5%,0) scale(.97)}}
+@keyframes orb-b{
+  0%{transform:translate3d(4%,-2%,0) scale(1.06)}
+  50%{transform:translate3d(-5%,4%,0) scale(.93)}
+  100%{transform:translate3d(2%,-5%,0) scale(1.12)}}
+.portrait:hover::before{animation-duration:6.5s}
+.portrait:hover::after{animation-duration:9s}
+/* the portrait sits free: no box, edges melt into the page */
+.tilt{position:relative;z-index:1;transform-style:preserve-3d;
+  transition:transform .35s var(--ease);will-change:transform}
+.portrait .frame{position:relative;aspect-ratio:4/5;overflow:visible;
+  -webkit-mask-image:radial-gradient(118% 96% at 50% 34%,#000 52%,rgba(0,0,0,.72) 74%,rgba(0,0,0,.18) 90%,transparent 99%);
+  mask-image:radial-gradient(118% 96% at 50% 34%,#000 52%,rgba(0,0,0,.72) 74%,rgba(0,0,0,.18) 90%,transparent 99%);
+  transform:scale(.955) rotate(-1.4deg);opacity:0;
   transition:transform 1.4s var(--ease) .25s,opacity 1.4s var(--ease) .25s}
 .hero.in .portrait .frame{transform:none;opacity:1}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;
-  transform:scale(1.06);transition:transform 1.6s var(--ease)}
-.portrait:hover img{transform:scale(1.11)}
+  transform:scale(1.06);transition:transform 1.6s var(--ease),filter 1.2s var(--ease)}
+.portrait:hover img{transform:scale(1.13) rotate(.7deg);filter:saturate(1.16) contrast(1.07) brightness(1.04)}
+.portrait .frame::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.16) 50%,transparent 66%);
+  transform:translateX(-125%);transition:transform 1.15s var(--ease)}
+.portrait:hover .frame::after{transform:translateX(125%)}
 
 /* marquee */
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
@@ -336,6 +359,7 @@ body.lb-open{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition-duration:.001s!important}
+  .portrait::before,.portrait::after{animation:none!important}
   .reveal,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.nav{opacity:1!important;
     transform:none!important;filter:none!important}
 }
