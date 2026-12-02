@@ -175,6 +175,8 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
 .portrait picture{display:block}
 .portrait img{display:block;width:100%;height:auto;max-height:min(62svh,560px);
   object-fit:contain;object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
   filter:drop-shadow(0 24px 48px rgba(0,0,0,.62)) drop-shadow(0 4px 14px rgba(139,92,255,.12));
   transform:scale(1.01);transition:transform 1.6s var(--ease),filter 1.2s var(--ease)}
 .portrait:hover img{transform:scale(1.045) rotate(.7deg);
