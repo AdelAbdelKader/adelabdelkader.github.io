@@ -12,9 +12,20 @@
     [].forEach.call(heads, function (h) {
       if (h.dataset.splitDone) return;
       var words = h.textContent.trim().split(/\s+/);
-      h.innerHTML = words.map(function (w, i) {
-        return '<span class="w"><span class="wi" style="transition-delay:' + (140 + i * 95) + 'ms">' + w + '</span></span>';
-      }).join(' ');
+      var perChar = h.classList.contains('name');
+      if (perChar) {
+        h.innerHTML = words.map(function (w, i) {
+          var chars = w.split('').map(function (c, k) {
+            var d = 160 + i * 180 + k * 42;
+            return '<span class="c"><span class="ci" style="transition-delay:' + d + 'ms">' + c + '</span></span>';
+          }).join('');
+          return '<span class="w">' + chars + '</span>';
+        }).join('<span class="sp"> </span>');
+      } else {
+        h.innerHTML = words.map(function (w, i) {
+          return '<span class="w"><span class="wi" style="transition-delay:' + (140 + i * 95) + 'ms">' + w + '</span></span>';
+        }).join(' ');
+      }
       h.dataset.splitDone = '1';
     });
   }
