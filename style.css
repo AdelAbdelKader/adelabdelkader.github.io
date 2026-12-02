@@ -340,7 +340,8 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
   .portrait{justify-self:center;max-width:min(80vw,360px);margin:0 auto;order:-1}
   .portrait img{max-height:min(54svh,430px)}
   .work-grid{grid-template-columns:1fr}
-  .card.wide .card-media,.card-media{aspect-ratio:16/11}
+  .card-media{aspect-ratio:16/11}
+  .card.wide .card-media{aspect-ratio:21/9}
   .about-grid{grid-template-columns:1fr;gap:32px}
   .pieces{grid-template-columns:1fr;gap:34px}
   .piece.offset{margin-top:0}
