@@ -41,6 +41,15 @@
   }
   setTimeout(start, 900);
 
+  /* ---------------------------------------------------------- nav backdrop */
+  var navEl = document.querySelector('.nav');
+  function navState() {
+    if (!navEl) return;
+    navEl.classList.toggle('scrolled', window.scrollY > 36);
+  }
+  navState();
+  window.addEventListener('scroll', navState, { passive: true });
+
   /* ---------------------------------------------------------- page transitions */
   function leaveTo(href) {
     document.body.classList.add('is-leaving');

@@ -71,6 +71,9 @@ html.has-cursor,html.has-cursor a,html.has-cursor button{cursor:none}
   transition:transform 1s var(--ease) .15s,opacity 1s var(--ease) .15s;
 }
 .nav.in{transform:none;opacity:1}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:rgba(9,7,16,0);backdrop-filter:blur(0px);transition:background .4s var(--ease),backdrop-filter .4s var(--ease)}
+.nav.scrolled::before{background:rgba(9,7,16,.82);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
 .nav a.mark{font-weight:600;letter-spacing:-.02em;font-size:15px}
 .nav .links{display:flex;gap:clamp(16px,2.4vw,34px);font-size:14px;color:var(--ink-dim)}
 .nav .links a{position:relative;padding:4px 0;transition:color .3s}
