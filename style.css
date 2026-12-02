@@ -144,8 +144,8 @@ h1.name.in .wi{transform:none;opacity:1;filter:blur(0)}
 .tilt{position:relative;z-index:1;transform-style:preserve-3d;
   transition:transform .35s var(--ease);will-change:transform}
 .portrait .frame{position:relative;aspect-ratio:4/5;overflow:visible;
-  -webkit-mask-image:radial-gradient(78% 84% at 50% 36%,#000 34%,rgba(0,0,0,.9) 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.12) 86%,transparent 96%);
-  mask-image:radial-gradient(78% 84% at 50% 36%,#000 34%,rgba(0,0,0,.9) 52%,rgba(0,0,0,.45) 72%,rgba(0,0,0,.12) 86%,transparent 96%);
+  -webkit-mask-image:radial-gradient(53% 64% at 52% 37%,#000 40%,rgba(0,0,0,.9) 60%,rgba(0,0,0,.45) 79%,transparent 100%);
+  mask-image:radial-gradient(53% 64% at 52% 37%,#000 40%,rgba(0,0,0,.9) 60%,rgba(0,0,0,.45) 79%,transparent 100%);
   transform:scale(.955) rotate(-1.4deg);opacity:0;
   transition:transform 1.4s var(--ease) .25s,opacity 1.4s var(--ease) .25s}
 .hero.in .portrait .frame{transform:none;opacity:1}
