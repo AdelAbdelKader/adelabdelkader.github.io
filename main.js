@@ -43,6 +43,11 @@
       [].forEach.call(document.querySelectorAll('[data-split]'), function (h) { h.classList.add('in'); });
       if (hero) hero.classList.add('in');
     }, 180);
+    var bigName = document.querySelector('h1.name');
+    if (bigName) {
+      setTimeout(function () { bigName.classList.add('shining'); }, 1500);
+      setTimeout(function () { bigName.classList.remove('shining'); }, 4800);
+    }
   }
 
   if (document.readyState === 'loading') {
