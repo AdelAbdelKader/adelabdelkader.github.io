@@ -1,22 +1,32 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vero — Adel AbdelKader</title>
-<meta name="description" content="Social media campaign for an eyewear brand. 4 designs.">
+<meta name="description" content="Social media campaign for an eyewear brand. 14 designs.">
 <meta property="og:title" content="Vero — Adel AbdelKader">
-<meta property="og:description" content="Social media campaign for an eyewear brand. 4 designs.">
+<meta property="og:description" content="Social media campaign for an eyewear brand. 14 designs.">
 <meta property="og:image" content="card-vero.jpg">
 <meta name="theme-color" content="#05040a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=34">
-<noscript><style>.curtain{display:none}.progress{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}.pieces.asm .piece{opacity:1!important}</style></noscript>
-<link rel="stylesheet" href="assemble.css?v=6">
-<style>.pieces .piece .ph{aspect-ratio:3/4}</style>
+<noscript><style>.curtain{display:none}.progress{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}.pieces.lens .piece{opacity:1!important;transform:none!important}.pieces.lens .piece .ph img{filter:none!important;scale:1!important}</style></noscript>
+<style>
+/* Vero: lens-focus reveal with parallax and light sweep (this page only) */
+.pieces.lens .piece{opacity:0;transform:translateY(56px);transition:opacity .9s cubic-bezier(.22,.9,.24,1) calc(var(--i,0)*80ms),transform .9s cubic-bezier(.22,.9,.24,1) calc(var(--i,0)*80ms)}
+.pieces.lens .piece.in{opacity:1;transform:none}
+.pieces.lens .piece .ph{aspect-ratio:3/4;position:relative;overflow:hidden}
+.pieces.lens .piece .ph img{filter:blur(18px) saturate(1.15);scale:1.16;transform:translateY(var(--py,0px));transition:filter 1.15s cubic-bezier(.22,.9,.24,1) calc(var(--i,0)*80ms + 120ms),scale 1.15s cubic-bezier(.22,.9,.24,1) calc(var(--i,0)*80ms + 120ms);will-change:transform,filter}
+.pieces.lens .piece.in .ph img{filter:blur(0) saturate(1);scale:1.07}
+.pieces.lens .piece .ph::after{content:"";position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 32%,rgba(255,150,80,.16) 44%,rgba(255,235,210,.42) 50%,rgba(255,150,80,.16) 56%,transparent 68%);transform:translateX(-130%);opacity:0}
+.pieces.lens .piece.in .ph::after{opacity:1;transform:translateX(130%);transition:transform 1.5s cubic-bezier(.4,.1,.2,1) calc(var(--i,0)*80ms + 380ms),opacity .3s linear calc(var(--i,0)*80ms + 380ms)}
+.pieces.lens .piece figcaption{opacity:0;transform:translateY(10px);transition:opacity .7s ease calc(var(--i,0)*80ms + 300ms),transform .7s ease calc(var(--i,0)*80ms + 300ms)}
+.pieces.lens .piece.in figcaption{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pieces.lens .piece,.pieces.lens .piece figcaption{opacity:1!important;transform:none!important;transition:none!important}.pieces.lens .piece .ph img{filter:none!important;scale:1!important;transition:none!important}.pieces.lens .piece .ph::after{display:none}}
+</style>
 </head>
 <body>
 <div class="progress"><i></i></div>
@@ -35,7 +45,7 @@
 
   <section>
     <div class="wrap">
-      <div class="pieces asm" id="ws-grid">
+      <div class="pieces lens" id="vero-grid">
 
         <figure data-full="vero-01.jpg" data-cap="FRAME The Unforgettable" class="piece" style="--i:0">
           <div class="ph"><img src="vero-01.jpg" alt="FRAME The Unforgettable" loading="eager"></div>
@@ -61,11 +71,91 @@
           </figcaption>
         </figure>
 
-        <figure data-full="vero-04.jpg" data-cap="SEE BEYOND Beautiful" class="piece" style="--i:0">
+        <figure data-full="vero-04.jpg" data-cap="SEE BEYOND Beautiful" class="piece" style="--i:3">
           <div class="ph"><img src="vero-04.jpg" alt="SEE BEYOND Beautiful" loading="eager"></div>
           <figcaption>
             <span class="num">04</span>
             <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">SEE BEYOND<span class="en">Beautiful</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-05.jpg" data-cap="ONE LOOK Endless impressions" class="piece" style="--i:0">
+          <div class="ph"><img src="vero-05.jpg" alt="ONE LOOK Endless impressions" loading="eager"></div>
+          <figcaption>
+            <span class="num">05</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">ONE LOOK<span class="en">Endless impressions</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-06.jpg" data-cap="LOOK SHARP Stay Rare" class="piece" style="--i:1">
+          <div class="ph"><img src="vero-06.jpg" alt="LOOK SHARP Stay Rare" loading="eager"></div>
+          <figcaption>
+            <span class="num">06</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">LOOK SHARP<span class="en">Stay Rare</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-07.jpg" data-cap="EYES HAVE Standards" class="piece" style="--i:2">
+          <div class="ph"><img src="vero-07.jpg" alt="EYES HAVE Standards" loading="eager"></div>
+          <figcaption>
+            <span class="num">07</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">EYES HAVE<span class="en">Standards</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-08.jpg" data-cap="CAUGHT IN Good Taste" class="piece" style="--i:3">
+          <div class="ph"><img src="vero-08.jpg" alt="CAUGHT IN Good Taste" loading="eager"></div>
+          <figcaption>
+            <span class="num">08</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">CAUGHT IN<span class="en">Good Taste</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-09.jpg" data-cap="TOO RARE To Repeat" class="piece" style="--i:0">
+          <div class="ph"><img src="vero-09.jpg" alt="TOO RARE To Repeat" loading="eager"></div>
+          <figcaption>
+            <span class="num">09</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">TOO RARE<span class="en">To Repeat</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-10.jpg" data-cap="THE VIEW Has Changed" class="piece" style="--i:1">
+          <div class="ph"><img src="vero-10.jpg" alt="THE VIEW Has Changed" loading="eager"></div>
+          <figcaption>
+            <span class="num">10</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">THE VIEW<span class="en">Has Changed</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-11.jpg" data-cap="YOUR EYES Your Rules" class="piece" style="--i:2">
+          <div class="ph"><img src="vero-11.jpg" alt="YOUR EYES Your Rules" loading="eager"></div>
+          <figcaption>
+            <span class="num">11</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">YOUR EYES<span class="en">Your Rules</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-12.jpg" data-cap="UNCOMMON By Design" class="piece" style="--i:3">
+          <div class="ph"><img src="vero-12.jpg" alt="UNCOMMON By Design" loading="eager"></div>
+          <figcaption>
+            <span class="num">12</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">UNCOMMON<span class="en">By Design</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-13.jpg" data-cap="DESIGNED To Distract" class="piece" style="--i:0">
+          <div class="ph"><img src="vero-13.jpg" alt="DESIGNED To Distract" loading="eager"></div>
+          <figcaption>
+            <span class="num">13</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">DESIGNED<span class="en">To Distract</span></span>
+          </figcaption>
+        </figure>
+
+        <figure data-full="vero-14.jpg" data-cap="VISION With Attitude" class="piece" style="--i:1">
+          <div class="ph"><img src="vero-14.jpg" alt="VISION With Attitude" loading="eager"></div>
+          <figcaption>
+            <span class="num">14</span>
+            <span class="ar" lang="en" dir="ltr" style="font-family:'Inter Tight',Arial,sans-serif">VISION<span class="en">With Attitude</span></span>
           </figcaption>
         </figure>
 
@@ -100,10 +190,45 @@
   <button class="lb-btn lb-next" type="button" aria-label="Next design">&#8594;</button>
   <div class="lb-stage">
     <img class="lb-img" alt="">
-    <div class="lb-bar"><span class="lb-num"></span><span class="lb-cap" lang="ar" dir="rtl"></span></div>
+    <div class="lb-bar"><span class="lb-num"></span><span class="lb-cap" lang="en" dir="ltr"></span></div>
   </div>
 </div>
 <script src="main.js?v=34"></script>
-<script src="assemble.js?v=1"></script>
+<script>
+(function(){
+  var grid=document.getElementById('vero-grid');
+  if(!grid)return;
+  var pieces=[].slice.call(grid.querySelectorAll('.piece'));
+  if(!pieces.length)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    pieces.forEach(function(p){p.classList.add('in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  pieces.forEach(function(p){io.observe(p)});
+  var imgs=pieces.map(function(p){return p.querySelector('.ph img')});
+  var ticking=false;
+  function par(){
+    ticking=false;
+    var vh=innerHeight;
+    for(var i=0;i<pieces.length;i++){
+      var p=pieces[i];
+      if(!p.classList.contains('in'))continue;
+      var r=p.getBoundingClientRect();
+      if(r.bottom<-40||r.top>vh+40)continue;
+      var off=((r.top+r.height/2)-vh/2)/vh;
+      var img=imgs[i];
+      if(img)img.style.setProperty('--py',(off*-24).toFixed(1)+'px');
+    }
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});
+  addEventListener('resize',function(){if(!ticking){ticking=true;requestAnimationFrame(par)}},{passive:true});
+  par();
+})();
+</script>
 </body>
 </html>
