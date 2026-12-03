@@ -14,22 +14,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=34">
-<style>
-/* Hero design strips (revert: remove this block + .hero-strips markup + mq-*.jpg) */
-.hero-strips{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.hero-strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,10,.78),rgba(5,4,10,.55) 45%,rgba(5,4,10,.5) 60%,rgba(5,4,10,.8))}
-.hero .wrap.hero-in{position:relative;z-index:2}
-.strip{position:absolute;left:0;right:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.strip-top{top:clamp(64px,9vh,104px)}
-.strip-bottom{bottom:clamp(18px,3.5vh,40px)}
-.strip-track{display:flex;width:max-content;animation:strip-scroll 28s linear infinite}
-.strip-bottom .strip-track{animation-direction:reverse;animation-duration:32s}
-.strip-set{display:flex}
-.strip-set img{display:block;height:clamp(104px,16vh,164px);width:auto;padding-right:14px;opacity:.62;filter:saturate(.9) brightness(.85)}
-@keyframes strip-scroll{to{transform:translateX(-50%)}}
-@media (max-width:900px){.hero{position:relative}}
-@media (prefers-reduced-motion:reduce){.strip-track{animation:none}}
-</style>
 <noscript><style>.curtain{display:none}.progress{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
@@ -40,10 +24,6 @@
 
 <main>
   <section class="hero">
-    <div class="hero-strips" aria-hidden="true">
-      <div class="strip strip-top"><div class="strip-track"><div class="strip-set"><img src="mq-01.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-02.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-03.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-04.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-05.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-06.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-07.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-08.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-09.jpg?v=1" alt="" loading="eager" decoding="async"></div><div class="strip-set"><img src="mq-01.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-02.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-03.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-04.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-05.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-06.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-07.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-08.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-09.jpg?v=1" alt="" loading="eager" decoding="async"></div></div></div>
-      <div class="strip strip-bottom"><div class="strip-track"><div class="strip-set"><img src="mq-10.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-11.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-12.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-13.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-14.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-15.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-16.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-17.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-18.jpg?v=1" alt="" loading="eager" decoding="async"></div><div class="strip-set"><img src="mq-10.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-11.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-12.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-13.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-14.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-15.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-16.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-17.jpg?v=1" alt="" loading="eager" decoding="async"><img src="mq-18.jpg?v=1" alt="" loading="eager" decoding="async"></div></div></div>
-    </div>
     <div class="wrap hero-in">
       <div>
         <p class="eyebrow"><span class="dot"></span> Mansoura &mdash; graphic designer</p>
