@@ -21,3 +21,6 @@
   50%{opacity:1;text-shadow:0 0 26px rgba(178,130,226,.4)}
 }
 @media (prefers-reduced-motion:reduce){.ads-title{animation:none;opacity:1}}
+
+/* Ads grid: story-format artworks, no crop */
+.ads-sec .piece .ph{aspect-ratio:9/16}
