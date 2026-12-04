@@ -523,3 +523,4 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   #intro{display:none!important}
 }
+@media (prefers-reduced-motion:reduce){.hs1,.hs1 picture,.hero-stars .hs img{animation:none!important}.hs1{transform:translate3d(60vw,40vh,0)}}
