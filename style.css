@@ -170,8 +170,8 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
 @media (max-width:900px){
   .hero-stars{inset:-6% -20% -6% -20%}
   .hs2,.hs4{display:none}
-  .hs1{top:6%;width:min(78vw,320px);margin-left:-39vw}
-  .hs3{right:-12%;bottom:0;width:min(70vw,300px)}
+  .hs1{left:auto;right:-16%;top:2%;width:min(62vw,260px);margin-left:0}
+  .hs3{right:auto;left:-20%;bottom:6%;width:min(64vw,280px)}
 }
 /* moving light behind the portrait */
 .portrait::before,.portrait::after{content:"";position:absolute;z-index:0;pointer-events:none;
