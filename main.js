@@ -75,13 +75,13 @@
     var leave = function () {
       if (introDone || introEl.classList.contains('leaving')) return;
       introEl.classList.add('leaving');
-      setTimeout(endIntro, 560);
+      setTimeout(endIntro, 820);
     };
     introEl.addEventListener('click', leave);
 
     var bootIntro = function () {
       introEl.classList.add('play');
-      setTimeout(leave, 1100); /* auto, faster: appear, glow, fog out, then hero */
+      setTimeout(leave, 2300); /* auto: appear, glow, fog out, then hero (slowed so viewers can take it in) */
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);

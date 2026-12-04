@@ -424,11 +424,13 @@ body.lb-open{overflow:hidden}
 #intro.play .intro-logo{opacity:1;filter:blur(0);transform:none}
 #intro .intro-logo picture{display:block}
 #intro .intro-logo img{width:100%;height:auto;display:block}
-#intro.play .intro-logo img{animation:logoGlow 1.5s ease-in-out infinite}
+#intro.play .intro-logo img{animation:logoGlow 2.6s ease-in-out infinite}
 #intro.leaving .intro-logo img{animation:none}
 @keyframes logoGlow{
-  0%,100%{filter:drop-shadow(0 0 14px rgba(139,92,246,.35)) brightness(1);transform:translateY(0)}
-  50%{filter:drop-shadow(0 0 36px rgba(167,139,250,.9)) brightness(1.14);transform:translateY(-6px)}
+  0%,100%{filter:drop-shadow(0 0 12px rgba(139,92,246,.35)) brightness(1);transform:translateY(0) rotate(-2.2deg) scale(1)}
+  25%{filter:drop-shadow(0 0 26px rgba(167,139,250,.7)) brightness(1.08);transform:translateY(-7px) rotate(0deg) scale(1.02)}
+  50%{filter:drop-shadow(0 0 42px rgba(190,160,255,.95)) brightness(1.16);transform:translateY(-11px) rotate(2.2deg) scale(1.04)}
+  75%{filter:drop-shadow(0 0 26px rgba(167,139,250,.7)) brightness(1.08);transform:translateY(-7px) rotate(0deg) scale(1.02)}
 }
 #intro .welcome-pill{position:relative;display:flex;align-items:center;gap:clamp(14px,2.5vw,22px);
   padding:clamp(16px,2.6vh,24px) clamp(34px,6vw,64px);border-radius:999px;
@@ -438,9 +440,9 @@ body.lb-open{overflow:hidden}
   opacity:0;filter:blur(8px);transform:translateY(16px);
   transition:opacity .8s ease .55s,filter .8s ease .55s,transform .8s cubic-bezier(.2,.8,.2,1) .55s}
 #intro.play .welcome-pill{opacity:1;filter:blur(0);transform:none}
-#intro.leaving .intro-logo{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .5s ease,filter .5s ease,transform .5s ease}
-#intro.leaving .welcome-pill{opacity:0;filter:blur(26px);transform:scale(1.1);transition:opacity .48s ease .05s,filter .48s ease .05s,transform .48s ease .05s}
-#intro.leaving .intro-bloom{opacity:1;transform:scale(1.7);filter:blur(42px);transition:opacity .5s ease,transform .5s ease,filter .5s ease;animation:none}
+#intro.leaving .intro-logo{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .8s ease,filter .8s ease,transform .8s ease}
+#intro.leaving .welcome-pill{opacity:0;filter:blur(26px);transform:scale(1.1);transition:opacity .75s ease .06s,filter .75s ease .06s,transform .75s ease .06s}
+#intro.leaving .intro-bloom{opacity:1;transform:scale(1.7);filter:blur(42px);transition:opacity .8s ease,transform .8s ease,filter .8s ease;animation:none}
 #intro .pill-text{font-family:"Button","Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:clamp(1.15rem,4.2vw,1.9rem);line-height:1;letter-spacing:.42em;padding-left:.42em;
   color:#f4efff;white-space:nowrap;animation:welcomeGlow 3s ease-in-out infinite}
