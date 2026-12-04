@@ -75,13 +75,13 @@
     var leave = function () {
       if (introDone || introEl.classList.contains('leaving')) return;
       introEl.classList.add('leaving');
-      setTimeout(endIntro, 700);
+      setTimeout(endIntro, 560);
     };
     introEl.addEventListener('click', leave);
 
     var bootIntro = function () {
       introEl.classList.add('play');
-      setTimeout(leave, 1600); /* auto, faster: appear, glow, fog out, then hero */
+      setTimeout(leave, 1100); /* auto, faster: appear, glow, fog out, then hero */
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);
@@ -327,19 +327,17 @@
     if (!star) return;
     var W = window.innerWidth, H = window.innerHeight;
     window.addEventListener('resize', function () { W = window.innerWidth; H = window.innerHeight; });
-    var ORBIT = 4600;           /* ms per circle */
-    var DRIFT_X = 34000, DRIFT_Y = 26000;  /* slow wandering of the circle's center */
+    var ORBIT = 5200;           /* ms per lap around the hero */
     var t0 = performance.now();
     function frame(now) {
-      var cx = W * 0.5 + W * 0.30 * Math.sin(now * Math.PI * 2 / DRIFT_X);
-      var cy = H * 0.44 + H * 0.20 * Math.sin(now * Math.PI * 2 / DRIFT_Y + 1.1);
-      var r = Math.min(W, H) * 0.22;
+      /* big ellipse around the hero content (name + portrait), passing above and below */
+      var cx = W * 0.47, cy = H * 0.47;
+      var rx = W * 0.40, ry = H * 0.42;
       var a = now * Math.PI * 2 / ORBIT;
-      var x = cx + r * Math.cos(a);
-      var y = cy + r * Math.sin(a);
+      var x = cx + rx * Math.cos(a);
+      var y = cy + ry * Math.sin(a);
       /* banking: tilt along the direction of flight */
-      var vx = W * 0.30 * Math.cos(now * Math.PI * 2 / DRIFT_X) * (Math.PI * 2 / DRIFT_X) - r * Math.sin(a) * (Math.PI * 2 / ORBIT);
-      var vy = H * 0.20 * Math.cos(now * Math.PI * 2 / DRIFT_Y + 1.1) * (Math.PI * 2 / DRIFT_Y) + r * Math.cos(a) * (Math.PI * 2 / ORBIT);
+      var vx = -rx * Math.sin(a), vy = ry * Math.cos(a);
       var rot = Math.atan2(vy, vx) * 0.22;
       var breathe = 1 + 0.07 * Math.sin(now * Math.PI * 2 / 3800);
       var twinkle = 0.88 + 0.12 * Math.sin(now * Math.PI * 2 / 2900 + 1.3);

@@ -424,6 +424,12 @@ body.lb-open{overflow:hidden}
 #intro.play .intro-logo{opacity:1;filter:blur(0);transform:none}
 #intro .intro-logo picture{display:block}
 #intro .intro-logo img{width:100%;height:auto;display:block}
+#intro.play .intro-logo img{animation:logoGlow 1.5s ease-in-out infinite}
+#intro.leaving .intro-logo img{animation:none}
+@keyframes logoGlow{
+  0%,100%{filter:drop-shadow(0 0 14px rgba(139,92,246,.35)) brightness(1);transform:translateY(0)}
+  50%{filter:drop-shadow(0 0 36px rgba(167,139,250,.9)) brightness(1.14);transform:translateY(-6px)}
+}
 #intro .welcome-pill{position:relative;display:flex;align-items:center;gap:clamp(14px,2.5vw,22px);
   padding:clamp(16px,2.6vh,24px) clamp(34px,6vw,64px);border-radius:999px;
   background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);
@@ -432,9 +438,9 @@ body.lb-open{overflow:hidden}
   opacity:0;filter:blur(8px);transform:translateY(16px);
   transition:opacity .8s ease .55s,filter .8s ease .55s,transform .8s cubic-bezier(.2,.8,.2,1) .55s}
 #intro.play .welcome-pill{opacity:1;filter:blur(0);transform:none}
-#intro.leaving .intro-logo{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .65s ease,filter .65s ease,transform .65s ease}
-#intro.leaving .welcome-pill{opacity:0;filter:blur(26px);transform:scale(1.1);transition:opacity .62s ease .05s,filter .62s ease .05s,transform .62s ease .05s}
-#intro.leaving .intro-bloom{opacity:1;transform:scale(1.7);filter:blur(42px);transition:opacity .65s ease,transform .65s ease,filter .65s ease;animation:none}
+#intro.leaving .intro-logo{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .5s ease,filter .5s ease,transform .5s ease}
+#intro.leaving .welcome-pill{opacity:0;filter:blur(26px);transform:scale(1.1);transition:opacity .48s ease .05s,filter .48s ease .05s,transform .48s ease .05s}
+#intro.leaving .intro-bloom{opacity:1;transform:scale(1.7);filter:blur(42px);transition:opacity .5s ease,transform .5s ease,filter .5s ease;animation:none}
 #intro .pill-text{font-family:"Button","Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:clamp(1.15rem,4.2vw,1.9rem);line-height:1;letter-spacing:.42em;padding-left:.42em;
   color:#f4efff;white-space:nowrap;animation:welcomeGlow 3s ease-in-out infinite}
