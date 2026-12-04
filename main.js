@@ -71,14 +71,14 @@
     if (skipBtn) skipBtn.addEventListener('click', endIntro);
     var bootIntro = function () {
       introEl.classList.add('play');
-      introTimer = setTimeout(endIntro, 2150);
+      introTimer = setTimeout(endIntro, 3400);
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);
     } else {
       bootIntro();
     }
-    setTimeout(endIntro, 4000);
+    setTimeout(endIntro, 5200);
   } else {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start);
