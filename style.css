@@ -132,8 +132,9 @@ h1.name.in .c:hover .ci{transform:translateY(-7px) rotateX(9deg);color:var(--vio
 h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff 45%,#ffffff 50%,#d9c8ff 55%,#f2eefc 64%,#f2eefc 100%);
   background-size:320% 100%;-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  animation:name-shine 1.6s var(--ease) 1 both}
-@keyframes name-shine{0%{background-position:190% 0}100%{background-position:-70% 0}}
+  animation:name-shine 6s cubic-bezier(.45,0,.25,1) infinite}
+h1.name.in.shining .c:hover .ci{-webkit-text-fill-color:var(--violet-soft)}
+@keyframes name-shine{0%{background-position:190% 0}30%,100%{background-position:-70% 0}}
 .one-liner{max-width:44ch;margin:clamp(22px,3.4vw,34px) 0 0;font-size:clamp(1.02rem,1.5vw,1.32rem);
   color:var(--ink-dim);line-height:1.5;opacity:0;transform:translateY(14px);
   transition:opacity 1s var(--ease) .7s,transform 1s var(--ease) .7s}

@@ -46,7 +46,6 @@
     var bigName = document.querySelector('h1.name');
     if (bigName) {
       setTimeout(function () { bigName.classList.add('shining'); }, 900);
-      setTimeout(function () { bigName.classList.remove('shining'); }, 2600);
     }
   }
 
