@@ -408,8 +408,9 @@ body.lb-open{overflow:hidden}
   background:radial-gradient(circle,rgba(139,92,246,.55),rgba(139,92,246,.14) 45%,transparent 70%);
   filter:blur(12px);opacity:0;transform:scale(.35)}
 #intro .intro-stage{position:relative;z-index:2;width:min(58vw,400px)}
-#intro .intro-logo{display:block;opacity:0;filter:blur(24px);
+#intro .intro-logo{position:relative;display:block;opacity:0;filter:blur(24px);
   transform:rotateY(-58deg) rotateX(10deg) scale(1.06);will-change:transform,filter,opacity}
+#intro .intro-logo picture{display:block}
 #intro .intro-logo img{width:100%;height:auto;display:block}
 #intro .intro-shine{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
   -webkit-mask-image:url(logo-a.webp);mask-image:url(logo-a.webp);
