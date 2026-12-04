@@ -75,13 +75,13 @@
     var leave = function () {
       if (introDone || introEl.classList.contains('leaving')) return;
       introEl.classList.add('leaving');
-      setTimeout(endIntro, 980);
+      setTimeout(endIntro, 700);
     };
     introEl.addEventListener('click', leave);
 
     var bootIntro = function () {
       introEl.classList.add('play');
-      setTimeout(leave, 2900); /* auto: appear, glow, fog out, then hero */
+      setTimeout(leave, 1600); /* auto, faster: appear, glow, fog out, then hero */
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);
@@ -327,16 +327,20 @@
     if (!star) return;
     var W = window.innerWidth, H = window.innerHeight;
     window.addEventListener('resize', function () { W = window.innerWidth; H = window.innerHeight; });
-    var CYCLE = 14000; /* ms for one left-right-left round trip (about 2x the old pace) */
+    var ORBIT = 4600;           /* ms per circle */
+    var DRIFT_X = 34000, DRIFT_Y = 26000;  /* slow wandering of the circle's center */
     var t0 = performance.now();
     function frame(now) {
-      var th = ((now - t0) / CYCLE) * Math.PI * 2;   /* 0..2PI: out on cos, back on -cos */
-      var x = W * 0.5 + W * 0.44 * Math.cos(th);
-      var y = H * 0.44 + H * 0.20 * Math.sin(th * 3);
-      /* banking: tilt along the wave slope */
-      var dx = -Math.sin(th);
-      var dy = 0.20 * 3 * Math.cos(th * 3) * H / W;
-      var rot = Math.atan2(dy, Math.abs(dx) + 0.25) * (dx < 0 ? 1 : -1) * 0.6;
+      var cx = W * 0.5 + W * 0.30 * Math.sin(now * Math.PI * 2 / DRIFT_X);
+      var cy = H * 0.44 + H * 0.20 * Math.sin(now * Math.PI * 2 / DRIFT_Y + 1.1);
+      var r = Math.min(W, H) * 0.22;
+      var a = now * Math.PI * 2 / ORBIT;
+      var x = cx + r * Math.cos(a);
+      var y = cy + r * Math.sin(a);
+      /* banking: tilt along the direction of flight */
+      var vx = W * 0.30 * Math.cos(now * Math.PI * 2 / DRIFT_X) * (Math.PI * 2 / DRIFT_X) - r * Math.sin(a) * (Math.PI * 2 / ORBIT);
+      var vy = H * 0.20 * Math.cos(now * Math.PI * 2 / DRIFT_Y + 1.1) * (Math.PI * 2 / DRIFT_Y) + r * Math.cos(a) * (Math.PI * 2 / ORBIT);
+      var rot = Math.atan2(vy, vx) * 0.22;
       var breathe = 1 + 0.07 * Math.sin(now * Math.PI * 2 / 3800);
       var twinkle = 0.88 + 0.12 * Math.sin(now * Math.PI * 2 / 2900 + 1.3);
       star.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(3) + 'rad) scale(' + breathe.toFixed(3) + ')';
