@@ -1,5 +1,5 @@
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced = false; /* owner request: always animate (previously honored prefers-reduced-motion) */
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var doc = document.documentElement;
 
@@ -318,6 +318,40 @@
       port.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
     }
   }
+
+  /* ---------------------------------------------------------- star tour: big constant-speed loop, JS-driven so no browser/OS setting can disable it */
+  (function () {
+    var star = document.querySelector('.hs1');
+    if (!star) return;
+    var N = 720, LAP = 22000, table = [];
+    function build() {
+      var w = window.innerWidth, h = window.innerHeight;
+      var cx = w * 0.5, cy = h * 0.5, rx = w * 0.42, ry = h * 0.40;
+      table = [];
+      var acc = 0, prev = null;
+      for (var i = 0; i <= N; i++) {
+        var th = (225 + 360 * i / N) * Math.PI / 180;
+        var x = cx + rx * Math.cos(th), y = cy + ry * Math.sin(th);
+        if (prev) acc += Math.hypot(x - prev[0], y - prev[1]);
+        table.push([x, y, acc]);
+        prev = [x, y];
+      }
+    }
+    build();
+    window.addEventListener('resize', build);
+    var t0 = performance.now();
+    function frame(now) {
+      var total = table[N][2];
+      var d = (((now - t0) / LAP) * total) % total;
+      var lo = 0, hi = N;
+      while (lo < hi) { var mid = (lo + hi) >> 1; if (table[mid][2] < d) lo = mid + 1; else hi = mid; }
+      var i = Math.max(1, lo), a = table[i - 1], b = table[i];
+      var seg = b[2] - a[2], r = seg ? (d - a[2]) / seg : 0;
+      star.style.transform = 'translate3d(' + (a[0] + (b[0] - a[0]) * r).toFixed(1) + 'px,' + (a[1] + (b[1] - a[1]) * r).toFixed(1) + 'px,0)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------------------------------------------------------- year */
   [].forEach.call(document.querySelectorAll('[data-year]'), function (y) {
