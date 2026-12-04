@@ -57,35 +57,85 @@
     }
   }
 
-  /* ---------------------------------------------------------- intro gate */
+  /* ---------------------------------------------------------- welcome gate (click to enter) */
   var introEl = document.getElementById('intro');
-  var introActive = !!(introEl && !reduced && !doc.classList.contains('no-intro'));
+  var introActive = !!(introEl && !doc.classList.contains('no-intro'));
   if (introEl && !introActive && introEl.parentNode) introEl.parentNode.removeChild(introEl);
 
   if (introActive) {
     var introDone = false;
-    var introTimer = null;
     var endIntro = function () {
       if (introDone) return;
       introDone = true;
-      if (introTimer) clearTimeout(introTimer);
       try { sessionStorage.setItem('ak_intro', '1'); } catch (e) {}
       introEl.classList.add('gone');
       start();
-      setTimeout(function () { if (introEl.parentNode) introEl.parentNode.removeChild(introEl); }, 700);
+      setTimeout(function () { if (introEl.parentNode) introEl.parentNode.removeChild(introEl); }, 750);
     };
-    var skipBtn = introEl.querySelector('.intro-skip');
-    if (skipBtn) skipBtn.addEventListener('click', endIntro);
-    var bootIntro = function () {
-      introEl.classList.add('play');
-      introTimer = setTimeout(endIntro, 3400);
-    };
+    introEl.addEventListener('click', function () {
+      if (introDone) return;
+      introEl.classList.add('leaving');
+      setTimeout(endIntro, 320);
+    });
+
+    /* orbiting streak around the pill border: JS-driven stadium path, always animating */
+    (function () {
+      var pill = introEl.querySelector('.welcome-pill');
+      if (!pill) return;
+      var svg = pill.querySelector('.pill-streak');
+      var glow = svg.querySelector('.streak-glow');
+      var core = svg.querySelector('.streak-core');
+      var head = svg.querySelector('.streak-head');
+      var W = 0, H = 0, r = 0, straight = 0, P = 1;
+      var PAD = 2;
+      function layout() {
+        W = pill.offsetWidth; H = pill.offsetHeight;
+        if (!W || !H) return;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        var w = W - PAD * 2, h = H - PAD * 2;
+        glow.setAttribute('width', w); glow.setAttribute('height', h);
+        core.setAttribute('width', w); core.setAttribute('height', h);
+        r = h / 2;
+        straight = Math.max(0, w - 2 * r);
+        P = 2 * straight + 2 * Math.PI * r;
+      }
+      /* point on the stadium (rounded-rect) path at fraction t, matching SVG rect direction (clockwise from top edge) */
+      function pointAt(t) {
+        var s = t * P;
+        if (s < straight) return [PAD + r + s, PAD];                       /* top edge, left to right */
+        s -= straight;
+        var arc = Math.PI * r;
+        if (s < arc) { var a = -Math.PI / 2 + (s / arc) * Math.PI; return [PAD + r + straight + r * Math.cos(a), PAD + r + r * Math.sin(a)]; } /* right cap */
+        s -= arc;
+        if (s < straight) return [PAD + r + straight - s, PAD + 2 * r];    /* bottom edge, right to left */
+        s -= straight;
+        var a2 = Math.PI / 2 + (s / arc) * Math.PI;
+        return [PAD + r + r * Math.cos(a2), PAD + r + r * Math.sin(a2)];   /* left cap */
+      }
+      var PERIOD = 5200; /* ms per orbit */
+      var t0 = null;
+      function tick(now) {
+        if (introDone || !document.body.contains(introEl)) return;
+        if (t0 === null) t0 = now;
+        var phase = ((now - t0) % PERIOD) / PERIOD * 1000;
+        glow.setAttribute('stroke-dashoffset', -phase);
+        core.setAttribute('stroke-dashoffset', -phase);
+        var hp = pointAt(((phase + 150) % 1000) / 1000);
+        head.setAttribute('cx', hp[0]); head.setAttribute('cy', hp[1]);
+        requestAnimationFrame(tick);
+      }
+      layout();
+      window.addEventListener('resize', layout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      requestAnimationFrame(tick);
+    })();
+
+    var bootIntro = function () { introEl.classList.add('play'); };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);
     } else {
       bootIntro();
     }
-    setTimeout(endIntro, 5200);
   } else {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start);
