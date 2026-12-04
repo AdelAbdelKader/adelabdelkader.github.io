@@ -64,17 +64,24 @@ body.is-leaving .nav{opacity:0;transform:translateY(-16px);transition:opacity .3
 
 /* custom cursor */
 html.has-cursor,html.has-cursor a,html.has-cursor button{cursor:none}
-.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+.cursor,.cursor-dot,.cursor-glow{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
   transition:opacity .3s ease,width .32s var(--ease),height .32s var(--ease),
     margin .32s var(--ease),background .32s ease,border-color .32s ease}
 .cursor{width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;
-  border:1px solid rgba(183,155,255,.55);background:rgba(139,92,255,0);
+  border:1.5px solid rgba(183,155,255,.7);background:rgba(139,92,255,0);
+  box-shadow:0 0 16px rgba(139,92,255,.35),inset 0 0 10px rgba(139,92,255,.18);
   mix-blend-mode:screen}
-.cursor.is-big{width:66px;height:66px;margin:-33px 0 0 -33px;
-  border-color:rgba(183,155,255,.95);background:rgba(139,92,255,.14)}
-.cursor.is-down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(139,92,255,.3)}
-.cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
-  background:var(--violet-soft);z-index:10000}
+.cursor.is-big{width:64px;height:64px;margin:-32px 0 0 -32px;
+  border-color:rgba(200,175,255,.95);background:rgba(139,92,255,.12);
+  box-shadow:0 0 26px rgba(139,92,255,.55),inset 0 0 14px rgba(139,92,255,.28)}
+.cursor.is-down{width:20px;height:20px;margin:-10px 0 0 -10px;background:rgba(139,92,255,.35)}
+.cursor-dot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;
+  background:var(--violet-soft);
+  box-shadow:0 0 10px 2px rgba(167,139,250,.85),0 0 26px 6px rgba(139,92,255,.35);
+  z-index:10000}
+.cursor-glow{width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,255,.14),rgba(139,92,255,.05) 45%,transparent 65%);
+  mix-blend-mode:screen;z-index:9998}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;
@@ -410,7 +417,7 @@ body.lb-open{overflow:hidden}
 .no-intro #intro{display:none!important}
 #intro{position:fixed;inset:0;z-index:200;background:#05040a;display:grid;place-items:center;overflow:hidden;cursor:pointer;
   transition:opacity .55s ease,visibility .55s ease,transform .55s ease}
-#intro.gone{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.18)}
 #intro .intro-bloom{position:absolute;width:72vmin;height:72vmin;border-radius:50%;
   background:radial-gradient(circle,rgba(139,92,246,.5),rgba(139,92,246,.13) 45%,transparent 70%);
   filter:blur(12px);animation:introBloomPulse 6.5s ease-in-out infinite alternate}
@@ -424,13 +431,11 @@ body.lb-open{overflow:hidden}
 #intro.play .intro-logo{opacity:1;filter:blur(0);transform:none}
 #intro .intro-logo picture{display:block}
 #intro .intro-logo img{width:100%;height:auto;display:block}
-#intro.play .intro-logo img{animation:logoGlow 2.6s ease-in-out infinite}
+#intro.play .intro-logo img{animation:logoGlow 1.4s ease-in-out infinite}
 #intro.leaving .intro-logo img{animation:none}
 @keyframes logoGlow{
-  0%,100%{filter:drop-shadow(0 0 12px rgba(139,92,246,.35)) brightness(1);transform:translateY(0) rotate(-2.2deg) scale(1)}
-  25%{filter:drop-shadow(0 0 26px rgba(167,139,250,.7)) brightness(1.08);transform:translateY(-7px) rotate(0deg) scale(1.02)}
-  50%{filter:drop-shadow(0 0 42px rgba(190,160,255,.95)) brightness(1.16);transform:translateY(-11px) rotate(2.2deg) scale(1.04)}
-  75%{filter:drop-shadow(0 0 26px rgba(167,139,250,.7)) brightness(1.08);transform:translateY(-7px) rotate(0deg) scale(1.02)}
+  0%,100%{filter:drop-shadow(0 0 14px rgba(139,92,246,.4)) brightness(1);transform:translateY(0)}
+  50%{filter:drop-shadow(0 0 34px rgba(180,150,255,.9)) brightness(1.13);transform:translateY(-9px)}
 }
 #intro .welcome-pill{position:relative;display:flex;align-items:center;gap:clamp(14px,2.5vw,22px);
   padding:clamp(16px,2.6vh,24px) clamp(34px,6vw,64px);border-radius:999px;
@@ -440,9 +445,9 @@ body.lb-open{overflow:hidden}
   opacity:0;filter:blur(8px);transform:translateY(16px);
   transition:opacity .8s ease .55s,filter .8s ease .55s,transform .8s cubic-bezier(.2,.8,.2,1) .55s}
 #intro.play .welcome-pill{opacity:1;filter:blur(0);transform:none}
-#intro.leaving .intro-logo{opacity:0;filter:blur(30px);transform:scale(1.12);transition:opacity .8s ease,filter .8s ease,transform .8s ease}
-#intro.leaving .welcome-pill{opacity:0;filter:blur(26px);transform:scale(1.1);transition:opacity .75s ease .06s,filter .75s ease .06s,transform .75s ease .06s}
-#intro.leaving .intro-bloom{opacity:1;transform:scale(1.7);filter:blur(42px);transition:opacity .8s ease,transform .8s ease,filter .8s ease;animation:none}
+#intro.leaving .intro-logo{opacity:0;filter:blur(14px);transform:scale(1.75);transition:opacity .55s ease,filter .55s ease,transform .55s cubic-bezier(.5,0,.8,.4)}
+#intro.leaving .welcome-pill{opacity:0;filter:blur(10px);transform:scale(1.5);transition:opacity .5s ease .05s,filter .5s ease .05s,transform .5s cubic-bezier(.5,0,.8,.4) .05s}
+#intro.leaving .intro-bloom{opacity:1;transform:scale(2.2);filter:blur(34px);transition:opacity .55s ease,transform .55s ease,filter .55s ease;animation:none}
 #intro .pill-text{font-family:"Button","Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size:clamp(1.15rem,4.2vw,1.9rem);line-height:1;letter-spacing:.42em;padding-left:.42em;
   color:#f4efff;white-space:nowrap;animation:welcomeGlow 3s ease-in-out infinite}

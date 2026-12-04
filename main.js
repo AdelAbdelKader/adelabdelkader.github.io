@@ -75,13 +75,13 @@
     var leave = function () {
       if (introDone || introEl.classList.contains('leaving')) return;
       introEl.classList.add('leaving');
-      setTimeout(endIntro, 820);
+      setTimeout(endIntro, 600);
     };
     introEl.addEventListener('click', leave);
 
     var bootIntro = function () {
       introEl.classList.add('play');
-      setTimeout(leave, 2300); /* auto: appear, glow, fog out, then hero (slowed so viewers can take it in) */
+      setTimeout(leave, 1500); /* auto: appear, glow, zoom into the screen, then hero */
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', bootIntro);
@@ -262,11 +262,15 @@
     ring.className = 'cursor';
     var dot = document.createElement('div');
     dot.className = 'cursor-dot';
+    var glow = document.createElement('div');
+    glow.className = 'cursor-glow';
     document.body.appendChild(ring);
     document.body.appendChild(dot);
+    document.body.appendChild(glow);
 
     var tx = window.innerWidth / 2, ty = window.innerHeight / 2;
     var rx = tx, ry = ty;
+    var gx = tx, gy = ty;
 
     document.addEventListener('mousemove', function (e) {
       tx = e.clientX; ty = e.clientY;
@@ -277,13 +281,16 @@
 
     document.addEventListener('mousedown', function () { ring.classList.add('is-down'); });
     document.addEventListener('mouseup', function () { ring.classList.remove('is-down'); });
-    document.addEventListener('mouseleave', function () { ring.style.opacity = '0'; dot.style.opacity = '0'; });
-    document.addEventListener('mouseenter', function () { ring.style.opacity = '1'; dot.style.opacity = '1'; });
+    document.addEventListener('mouseleave', function () { ring.style.opacity = '0'; dot.style.opacity = '0'; glow.style.opacity = '0'; });
+    document.addEventListener('mouseenter', function () { ring.style.opacity = '1'; dot.style.opacity = '1'; glow.style.opacity = '1'; });
 
     (function loop() {
       rx += (tx - rx) * 0.16;
       ry += (ty - ry) * 0.16;
+      gx += (tx - gx) * 0.07;
+      gy += (ty - gy) * 0.07;
       ring.style.transform = 'translate3d(' + rx.toFixed(2) + 'px,' + ry.toFixed(2) + 'px,0)';
+      glow.style.transform = 'translate3d(' + gx.toFixed(2) + 'px,' + gy.toFixed(2) + 'px,0)';
       requestAnimationFrame(loop);
     })();
   }
