@@ -428,7 +428,7 @@ body.lb-open{overflow:hidden}
 .no-intro #intro{display:none!important}
 #intro{position:fixed;inset:0;z-index:200;background:#05040a;display:grid;place-items:center;overflow:hidden;
   perspective:1000px;transition:opacity .5s ease,visibility .5s ease,transform .5s ease}
-#intro.gone{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4%)}
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.06)}
 #intro .intro-bloom{position:absolute;width:72vmin;height:72vmin;border-radius:50%;
   background:radial-gradient(circle,rgba(139,92,246,.55),rgba(139,92,246,.14) 45%,transparent 70%);
   filter:blur(12px);opacity:0;transform:scale(.35)}
@@ -445,11 +445,7 @@ body.lb-open{overflow:hidden}
 #intro .intro-shine i{position:absolute;top:-10%;bottom:-10%;left:0;width:45%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.85) 45%,rgba(214,196,255,.9) 55%,transparent);
   transform:translateX(-160%) skewX(-12deg);filter:blur(6px)}
-#intro .intro-skip{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);left:50%;transform:translateX(-50%);
-  z-index:4;background:none;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.65);
-  font:inherit;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
   padding:10px 24px;border-radius:999px;cursor:pointer;transition:border-color .2s,color .2s}
-#intro .intro-skip:hover{border-color:rgba(255,255,255,.5);color:#fff}
 #intro .intro-logo{z-index:2}
 #intro .intro-word{position:absolute;left:0;right:0;margin:clamp(16px,3.4vh,30px) auto 0;top:100%;z-index:1;width:max-content;
   white-space:nowrap;display:flex;opacity:0;
@@ -482,16 +478,17 @@ body.lb-open{overflow:hidden}
 #intro.play .intro-word span:nth-child(6)::after{animation-delay:2.30s}
 #intro.play .intro-word span:nth-child(7)::after{animation-delay:2.43s}
 @keyframes introStage{
-  0%,33%{opacity:1;transform:translateY(0)}
-  44%{opacity:1;transform:translateY(-9vmin)}
-  84%{opacity:1;transform:translateY(-9vmin);animation-timing-function:cubic-bezier(.65,0,.84,.2)}
-  100%{opacity:0;transform:translateY(-34vmin)}
+  0%,33%{opacity:1;transform:translateY(0);filter:blur(0)}
+  44%{opacity:1;transform:translateY(-9vmin);filter:blur(0)}
+  80%{opacity:1;transform:translateY(-9vmin) scale(1);filter:blur(0);animation-timing-function:cubic-bezier(.6,0,.9,.3)}
+  100%{opacity:0;transform:translateY(-9vmin) scale(3);filter:blur(18px)}
 }
 @keyframes introLogo{
-  0%{opacity:0;filter:blur(24px);transform:rotateY(-58deg) rotateX(10deg) scale(1.06)}
-  56%{opacity:1;filter:blur(0);transform:rotateY(9deg) rotateX(-2deg) scale(1)}
-  78%{opacity:1;filter:blur(0);transform:rotateY(-4deg) rotateX(1deg) scale(1)}
-  100%{opacity:1;filter:blur(0);transform:rotateY(0) rotateX(0) scale(1)}
+  0%{opacity:0;filter:blur(24px);transform:translate3d(22vw,-7vh,0) rotateY(-220deg) rotateZ(16deg) scale(.45)}
+  30%{opacity:1;filter:blur(6px);transform:translate3d(8vw,3vh,0) rotateY(-90deg) rotateZ(-8deg) scale(.8)}
+  60%{opacity:1;filter:blur(0);transform:translate3d(-3vw,-1vh,0) rotateY(16deg) rotateZ(3deg) scale(1.05)}
+  80%{opacity:1;filter:blur(0);transform:translate3d(0,0,0) rotateY(-5deg) rotateZ(0) scale(1)}
+  100%{opacity:1;filter:blur(0);transform:none}
 }
 @keyframes introWord{
   0%{opacity:0;transform:translateY(calc(min(58vw,400px) * -.62)) scale(.88)}
