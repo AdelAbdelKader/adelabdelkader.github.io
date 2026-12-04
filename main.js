@@ -45,7 +45,15 @@
     }, 180);
     var bigName = document.querySelector('h1.name');
     if (bigName) {
-      setTimeout(function () { bigName.classList.add('shining'); }, 900);
+      var setShine = function () {
+        var hr = bigName.getBoundingClientRect();
+        [].forEach.call(bigName.querySelectorAll('.ci'), function (c) {
+          c.style.setProperty('--x', (c.getBoundingClientRect().left - hr.left).toFixed(1) + 'px');
+          c.style.setProperty('--W', hr.width.toFixed(1) + 'px');
+        });
+      };
+      setTimeout(function () { setShine(); bigName.classList.add('shining'); }, 1500);
+      window.addEventListener('resize', setShine);
     }
   }
 

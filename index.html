@@ -24,8 +24,10 @@
 <script>try{if(sessionStorage.getItem('ak_intro'))document.documentElement.classList.add('no-intro')}catch(e){document.documentElement.classList.add('no-intro')}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=52">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" href="button.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=53">
 <noscript><style>.curtain{display:none}.progress{display:none}#intro{display:none}.nav,h1.name .wi,.one-liner,.hero-foot,.portrait .frame,.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
@@ -48,7 +50,7 @@
 <main>
   <section class="hero">
   <div class="hero-stars" aria-hidden="true">
-    <span class="hs hs1"><picture><source srcset="star.webp" type="image/webp"><img src="star.png" alt="" width="361" height="400" decoding="async"></picture></span>
+    <span class="hs hs1"><picture><img class="s-near" src="star-near.webp" alt="" width="600" height="600" decoding="async"><img class="s-far" src="star-far.webp" alt="" width="600" height="600" decoding="async"></picture></span>
   </div>
     <div class="wrap hero-in">
       <div>
@@ -62,7 +64,7 @@
         </div>
       </div>
       <div class="portrait" data-parallax="0.06">
-        <div class="tilt"><div class="frame"><picture><source srcset="portrait-cut.webp?v=3" type="image/webp"><img src="portrait-cut.png?v=3" alt="Portrait of Adel AbdelKader, lit in violet" width="1117" height="1300"></picture></div></div>
+        <div class="tilt"><div class="frame"><picture><source srcset="portrait-cut.webp?v=3" type="image/webp"><img src="portrait-cut.png?v=3" fetchpriority="high" alt="Portrait of Adel AbdelKader, lit in violet" width="1117" height="1300"></picture></div></div>
       </div>
     </div>
   </section>
@@ -80,7 +82,7 @@
       <div class="work-grid">
         
         <a class="card wide reveal" href="whiteshell.html">
-          <div class="card-media"><img src="card-whiteshell.jpg?v=2" alt="White Shell skincare banner: Reveal the Beauty Within"></div>
+          <div class="card-media"><picture><source srcset="card-whiteshell.webp?v=3" type="image/webp"><img src="card-whiteshell.jpg?v=2" loading="lazy" decoding="async" width="1200" height="600" alt="White Shell skincare banner: Reveal the Beauty Within"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">White Shell</span>
@@ -89,7 +91,7 @@
         </a>
 
         <a class="card wide reveal" href="thaitouch.html">
-          <div class="card-media"><img src="card-thaitouch.jpg" alt="ThaiTouch skincare banner: Where Science Meets Beauty"></div>
+          <div class="card-media"><picture><source srcset="card-thaitouch.webp?v=3" type="image/webp"><img src="card-thaitouch.jpg" loading="lazy" decoding="async" width="1200" height="600" alt="ThaiTouch skincare banner: Where Science Meets Beauty"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">ThaiTouch</span>
@@ -98,7 +100,7 @@
         </a>
 
         <a class="card wide reveal" href="vero.html">
-          <div class="card-media"><img src="card-vero.jpg?v=2" alt="Vero eyewear campaign cover: woman in sunglasses"></div>
+          <div class="card-media"><picture><source srcset="card-vero.webp?v=3" type="image/webp"><img src="card-vero.jpg?v=2" loading="lazy" decoding="async" width="1200" height="600" alt="Vero eyewear campaign cover: woman in sunglasses"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">Vero</span>
@@ -107,7 +109,7 @@
         </a>
 
         <a class="card wide reveal" href="lovely-sweet.html">
-          <div class="card-media"><img src="card-lovely-sweet-2.jpg?v=2" alt="Lovely Sweet key visual: man in a cowboy hat holding an iced coffee, Step into the new phase"></div>
+          <div class="card-media"><picture><source srcset="card-lovely-sweet-2.webp?v=3" type="image/webp"><img src="card-lovely-sweet-2.jpg?v=2" loading="lazy" decoding="async" width="1200" height="600" alt="Lovely Sweet key visual: man in a cowboy hat holding an iced coffee, Step into the new phase"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">Lovely Sweet</span>
@@ -116,7 +118,7 @@
         </a>
 
         <a class="card wide reveal" href="auren.html">
-          <div class="card-media"><img src="card-auren.jpg?v=2" alt="Auren honey key visual"></div>
+          <div class="card-media"><picture><source srcset="card-auren.webp?v=3" type="image/webp"><img src="card-auren.jpg?v=2" loading="lazy" decoding="async" width="1200" height="600" alt="Auren honey key visual"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">Auren</span>
@@ -125,7 +127,7 @@
         </a>
 
         <a class="card wide reveal" href="om-hassan.html">
-          <div class="card-media"><img src="card-omhassan.jpg?v=2" alt="Om Hassan Egyptian food campaign cover"></div>
+          <div class="card-media"><picture><source srcset="card-omhassan.webp?v=3" type="image/webp"><img src="card-omhassan.jpg?v=2" loading="lazy" decoding="async" width="1200" height="600" alt="Om Hassan Egyptian food campaign cover"></picture></div>
           <span class="go">&#8599;</span>
           <div class="card-body">
             <span class="b">Om Hassan</span>
@@ -195,6 +197,6 @@
     </span>
   </div>
 </footer>
-<script src="main.js?v=39"></script>
+<script src="main.js?v=40"></script>
 </body>
 </html>
