@@ -50,12 +50,43 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start);
+  /* ---------------------------------------------------------- intro gate */
+  var introEl = document.getElementById('intro');
+  var introActive = !!(introEl && !reduced && !doc.classList.contains('no-intro'));
+  if (introEl && !introActive && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+
+  if (introActive) {
+    var introDone = false;
+    var introTimer = null;
+    var endIntro = function () {
+      if (introDone) return;
+      introDone = true;
+      if (introTimer) clearTimeout(introTimer);
+      try { sessionStorage.setItem('ak_intro', '1'); } catch (e) {}
+      introEl.classList.add('gone');
+      start();
+      setTimeout(function () { if (introEl.parentNode) introEl.parentNode.removeChild(introEl); }, 700);
+    };
+    var skipBtn = introEl.querySelector('.intro-skip');
+    if (skipBtn) skipBtn.addEventListener('click', endIntro);
+    var bootIntro = function () {
+      introEl.classList.add('play');
+      introTimer = setTimeout(endIntro, 2350);
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootIntro);
+    } else {
+      bootIntro();
+    }
+    setTimeout(endIntro, 4000);
   } else {
-    start();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start);
+    } else {
+      start();
+    }
+    setTimeout(start, 900);
   }
-  setTimeout(start, 900);
 
 
   /* ---------------------------------------------------------- lightbox */
