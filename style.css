@@ -307,9 +307,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px}
 .piece{margin:0;transition:transform .7s var(--ease)}
 .piece:hover{transform:translateY(-6px)}
 .piece.offset{margin-top:0}
-.piece .ph{aspect-ratio:4/5}
+.piece .ph{aspect-ratio:3/4}
 .piece .ph{overflow:hidden;border-radius:2px;background:#0d0918}
-.piece .ph img{width:100%;height:100%;object-fit:cover;
+.piece .ph img{width:100%;height:100%;object-fit:contain;
   transition:transform 1.1s var(--ease)}
 .piece:hover .ph img{transform:scale(1.03)}
 .piece figcaption{display:flex;flex-direction:column;align-items:flex-end;gap:7px;
