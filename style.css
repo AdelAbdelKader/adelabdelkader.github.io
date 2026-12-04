@@ -154,15 +154,15 @@ h1.name.shining{background:linear-gradient(102deg,#f2eefc 0%,#f2eefc 36%,#d9c8ff
 .hero-in>div:first-child{position:relative;z-index:2}
 .hero-stars{position:absolute;inset:-12% -40% -12% -40%;z-index:0;pointer-events:none}
 .hs{position:absolute;display:block;will-change:transform}
-.hs picture{display:block}
-.hs img{display:block;width:100%;height:auto;animation:starSpin 1.5s linear infinite;will-change:transform}
+.hero-stars .hs picture{display:block;position:static;inset:auto;z-index:auto}
+.hero-stars .hs img{display:block;width:100%;height:auto;object-fit:fill;filter:none;transition:none;animation:starSpin 1.5s linear infinite;will-change:transform}
 .hs1{left:50%;top:14%;width:min(34vw,480px);margin-left:-17vw;filter:blur(3px);opacity:.6;animation:starDriftA 9s ease-in-out infinite alternate}
 .hs2{left:2%;top:-2%;width:min(26vw,360px);filter:blur(8px);opacity:.42;animation:starDriftB 11s ease-in-out infinite alternate}
-.hs2 img{animation-duration:2.6s;animation-direction:reverse}
+.hero-stars .hs2 img{animation-duration:2.6s;animation-direction:reverse}
 .hs3{right:-4%;bottom:-6%;width:min(40vw,560px);filter:blur(14px);opacity:.32;animation:starDriftC 13s ease-in-out infinite alternate}
-.hs3 img{animation-duration:4s}
+.hero-stars .hs3 img{animation-duration:4s}
 .hs4{right:2%;top:-4%;width:min(22vw,300px);filter:blur(5px);opacity:.34;animation:starDriftB 10s ease-in-out infinite alternate-reverse}
-.hs4 img{animation-duration:3.4s}
+.hero-stars .hs4 img{animation-duration:3.4s}
 @keyframes starSpin{to{transform:rotate(360deg)}}
 @keyframes starDriftA{0%{transform:translate3d(-8%,6%,0)}100%{transform:translate3d(9%,-8%,0)}}
 @keyframes starDriftB{0%{transform:translate3d(7%,-9%,0)}100%{transform:translate3d(-9%,8%,0)}}
