@@ -28,14 +28,11 @@ a{color:inherit;text-decoration:none}
     radial-gradient(44% 36% at 24% 26%, rgba(139,92,255,.34), transparent 72%),
     radial-gradient(38% 30% at 84% 16%, rgba(166,108,255,.20), transparent 74%);
   animation:drift-a 24s ease-in-out infinite alternate}
-.glow::before,.glow::after{content:"";position:absolute;inset:0}
+.glow::before{content:"";position:absolute;inset:0}
 .glow::before{
   background:radial-gradient(46% 38% at 72% 72%, rgba(178,92,255,.26), transparent 70%),
              radial-gradient(30% 26% at 16% 78%, rgba(96,64,220,.22), transparent 72%);
   animation:drift-b 33s ease-in-out infinite alternate}
-.glow::after{
-  background:conic-gradient(from 0deg at 58% 44%, transparent 0%, rgba(139,92,255,.12) 13%, transparent 30%, rgba(166,108,255,.10) 54%, transparent 78%, transparent 100%);
-  opacity:.75;animation:spin-slow 70s linear infinite}
 @keyframes drift-a{
   0%{transform:translate3d(-3%,2%,0) scale(1)}
   50%{transform:translate3d(3%,-3%,0) scale(1.12)}
