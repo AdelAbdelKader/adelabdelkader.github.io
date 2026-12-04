@@ -369,35 +369,82 @@
     }
   }
 
-  /* ---------------------------------------------------------- star tour: big constant-speed loop, JS-driven so no browser/OS setting can disable it */
+  /* ---------------------------------------------------------- star: drift-and-dart wander, JS-driven so no browser/OS setting can disable it */
   (function () {
     var star = document.querySelector('.hs1');
     if (!star) return;
-    var N = 720, LAP = 26000, table = [];
-    function build() {
-      var w = window.innerWidth, h = window.innerHeight;
-      var cx = w * 0.5, cy = h * 0.5, rx = w * 0.42, ry = h * 0.20;
-      table = [];
-      var acc = 0, prev = null;
-      for (var i = 0; i <= N; i++) {
-        var th = (i / N) * Math.PI * 2 - Math.PI / 2;
-        var x = cx + rx * Math.sin(th), y = cy - ry * Math.sin(th) * Math.cos(th);
-        if (prev) acc += Math.hypot(x - prev[0], y - prev[1]);
-        table.push([x, y, acc]);
-        prev = [x, y];
-      }
+    var W = window.innerWidth, H = window.innerHeight;
+    window.addEventListener('resize', function () { W = window.innerWidth; H = window.innerHeight; });
+
+    var px = W * 0.5, py = H * 0.42;            /* current position */
+    var tx = px, ty = py;                        /* drift target */
+    var rot = 0;                                 /* current settle rotation */
+    var mode = 'drift';
+    var dartFrom = null, dartTo = null, dartT0 = 0, DART_MS = 950;
+    var nextDartAt = performance.now() + 9000 + Math.random() * 6000;
+    var wpT0 = performance.now();
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function pickWaypoint() {
+      tx = Math.min(Math.max(px + rand(-0.22, 0.22) * W, W * 0.08), W * 0.92);
+      ty = Math.min(Math.max(py + rand(-0.16, 0.16) * H, H * 0.14), H * 0.74);
+      wpT0 = performance.now();
     }
-    build();
-    window.addEventListener('resize', build);
-    var t0 = performance.now();
+    function pickDartTarget() {
+      /* far side of the page, like the star whipping to a new spot in the reference */
+      var farX = px < W / 2 ? rand(0.62, 0.88) * W : rand(0.12, 0.38) * W;
+      return [farX, rand(0.18, 0.68) * H];
+    }
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    pickWaypoint();
+
     function frame(now) {
-      var total = table[N][2];
-      var d = (((now - t0) / LAP) * total) % total;
-      var lo = 0, hi = N;
-      while (lo < hi) { var mid = (lo + hi) >> 1; if (table[mid][2] < d) lo = mid + 1; else hi = mid; }
-      var i = Math.max(1, lo), a = table[i - 1], b = table[i];
-      var seg = b[2] - a[2], r = seg ? (d - a[2]) / seg : 0;
-      star.style.transform = 'translate3d(' + (a[0] + (b[0] - a[0]) * r).toFixed(1) + 'px,' + (a[1] + (b[1] - a[1]) * r).toFixed(1) + 'px,0)';
+      var breathe = 1 + 0.09 * Math.sin(now * Math.PI * 2 / 4500);
+      var twinkle = 0.88 + 0.12 * Math.sin(now * Math.PI * 2 / 3100 + 1.3);
+      var blur = 0, sx = breathe, sy = breathe, targetRot = 0, op = twinkle;
+
+      if (mode === 'drift') {
+        /* slow smooth wander toward the waypoint */
+        px += (tx - px) * 0.0035;
+        py += (ty - py) * 0.0035;
+        if (now >= nextDartAt) {
+          mode = 'dart';
+          dartFrom = [px, py];
+          dartTo = pickDartTarget();
+          dartT0 = now;
+        } else if (now - wpT0 > 6000 || Math.hypot(tx - px, ty - py) < 30) {
+          pickWaypoint();
+        }
+      } else {
+        var t = (now - dartT0) / DART_MS;
+        if (t >= 1) {
+          px = dartTo[0]; py = dartTo[1];
+          mode = 'drift';
+          nextDartAt = now + 9000 + Math.random() * 7000;
+          pickWaypoint();
+        } else {
+          var e = easeInOutCubic(t);
+          px = dartFrom[0] + (dartTo[0] - dartFrom[0]) * e;
+          py = dartFrom[1] + (dartTo[1] - dartFrom[1]) * e;
+          /* motion blur + stretch along the direction of travel, peaking mid-dart */
+          var dx = dartTo[0] - dartFrom[0], dy = dartTo[1] - dartFrom[1];
+          targetRot = Math.atan2(dy, dx);
+          var pulse = Math.sin(Math.PI * t);
+          blur = 6 * pulse;
+          sx = breathe * (1 + 0.65 * pulse);
+          sy = breathe * (1 - 0.32 * pulse);
+          op = twinkle * (1 - 0.25 * pulse);
+        }
+      }
+      /* ease rotation toward the dart direction (and back to 0 after) */
+      var dr = targetRot - rot;
+      while (dr > Math.PI) dr -= Math.PI * 2;
+      while (dr < -Math.PI) dr += Math.PI * 2;
+      rot += dr * (mode === 'dart' ? 0.22 : 0.045);
+
+      star.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) rotate(' + rot.toFixed(3) + 'rad) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      star.style.filter = blur > 0.05 ? 'blur(' + blur.toFixed(1) + 'px)' : 'none';
+      star.style.opacity = op.toFixed(3);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
