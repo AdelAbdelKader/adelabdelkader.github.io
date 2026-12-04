@@ -323,15 +323,15 @@
   (function () {
     var star = document.querySelector('.hs1');
     if (!star) return;
-    var N = 720, LAP = 22000, table = [];
+    var N = 720, LAP = 26000, table = [];
     function build() {
       var w = window.innerWidth, h = window.innerHeight;
-      var cx = w * 0.5, cy = h * 0.5, rx = w * 0.42, ry = h * 0.40;
+      var cx = w * 0.5, cy = h * 0.5, rx = w * 0.42, ry = h * 0.20;
       table = [];
       var acc = 0, prev = null;
       for (var i = 0; i <= N; i++) {
-        var th = (225 + 360 * i / N) * Math.PI / 180;
-        var x = cx + rx * Math.cos(th), y = cy + ry * Math.sin(th);
+        var th = (i / N) * Math.PI * 2 - Math.PI / 2;
+        var x = cx + rx * Math.sin(th), y = cy - ry * Math.sin(th) * Math.cos(th);
         if (prev) acc += Math.hypot(x - prev[0], y - prev[1]);
         table.push([x, y, acc]);
         prev = [x, y];
