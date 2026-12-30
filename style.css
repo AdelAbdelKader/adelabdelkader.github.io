@@ -203,7 +203,17 @@ h1.name.in.shining .c:hover .ci{-webkit-text-fill-color:var(--violet-soft);backg
   background:linear-gradient(180deg,rgba(139,92,255,.08),rgba(9,6,18,.2) 58%,rgba(9,6,18,.06));
   box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 0 70px rgba(139,92,255,.10)}
 .hero.in .portrait .frame{transform:none;opacity:1}
-.portrait picture{display:block;position:absolute;inset:0;z-index:1}
+.portrait picture{display:block;position:absolute;inset:0;z-index:1;transform:translateZ(44px) scale(.9602);will-change:transform}
+/* 3D depth: the frame box sits back, the cut-out floats in front, a light sheen rides on top of it */
+.portrait .frame{transform-style:preserve-3d}
+.portrait .frame::before{transform:translateZ(-44px)}
+.portrait .sheen{position:absolute;inset:-6% -10%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.5;
+  background:radial-gradient(22% 17% at 50% 50%,rgba(214,200,255,.34),rgba(160,120,255,.10) 52%,rgba(139,92,255,0) 72%);
+  transform:translateZ(60px);will-change:transform}
+@media (max-width:900px){
+  .portrait picture{transform:translateZ(30px) scale(.9734)}
+  .portrait .sheen{transform:translateZ(40px);opacity:.4}
+}
 .portrait img{display:block;width:100%;height:100%;
   object-fit:cover;object-position:50% 0%;
   filter:drop-shadow(0 24px 48px rgba(0,0,0,.3)) drop-shadow(0 4px 14px rgba(139,92,255,.12));

@@ -308,25 +308,40 @@
     });
   }
 
-  /* ---------------------------------------------------------- portrait tilt */
-  if (fine && !reduced) {
+  /* ---------------------------------------------------------- portrait: 3D depth (frame back, cut-out forward, light on top) */
+  (function () {
     var port = document.querySelector('.portrait');
-    var tilt = port && port.querySelector('.tilt');
-    if (tilt) {
-      var tf = null, ttx = 0, tty = 0;
-      port.addEventListener('pointermove', function (e) {
-        var r = port.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        ttx = -py * 9; tty = px * 11;
-        if (!tf) tf = requestAnimationFrame(function () {
-          tf = null;
-          tilt.style.transform = 'rotateX(' + ttx.toFixed(2) + 'deg) rotateY(' + tty.toFixed(2) + 'deg)';
-        });
-      });
-      port.addEventListener('pointerleave', function () { tilt.style.transform = ''; });
+    if (!port) return;
+    var tilt = port.querySelector('.tilt');
+    if (!tilt) return;
+    var pic = port.querySelector('picture');
+    var sheen = port.querySelector('.sheen');
+    var tx = 0, ty = 0, cx = 0, cy = 0, lastMove = 0;
+
+    function aim(e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;   /* touch scrolling must not tilt it */
+      var r = port.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5)));
+      ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.5)));
+      lastMove = performance.now();
     }
-  }
+    document.addEventListener('pointermove', aim, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { tx = 0; ty = 0; lastMove = 0; });
+
+    function frame(now) {
+      if (!lastMove || now - lastMove > 2600) {   /* resting pointer: keep a slow float */
+        tx = 0.34 * Math.sin(now / 2700);
+        ty = 0.24 * Math.sin(now / 3300 + 1.2);
+      }
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      tilt.style.transform = 'rotateX(' + (-cy * 12).toFixed(2) + 'deg) rotateY(' + (-cx * 14).toFixed(2) + 'deg)';
+      if (pic) pic.style.transform = 'translate3d(' + (cx * 10).toFixed(1) + 'px,' + (cy * 8).toFixed(1) + 'px,44px) scale(.9602)';
+      if (sheen) sheen.style.transform = 'translateZ(60px) translate3d(' + (cx * 34).toFixed(1) + 'px,' + (cy * 26).toFixed(1) + 'px,0)';
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
 
   /* ---------------------------------------------------------- star: wave sweeps across the page, JS-driven so no browser/OS setting can disable it */
   (function () {
